@@ -1,0 +1,20 @@
+configuration:
+  mode:
+    name: Modus
+    description: "explore = Geräte suchen und GATT-Struktur dokumentieren; bridge = normaler Betrieb"
+  log_level:
+    name: Log-Level
+  scan_seconds:
+    name: Scan-Dauer (s)
+  name_filter:
+    name: Namensfilter
+    description: Nur BLE-Geräte anzeigen, deren Name diesen Text enthält (leer = alle)
+  poll_interval:
+    name: Abfrageintervall (s)
+    description: Wie oft Status/Batterie abgefragt werden (0 = nie). Kurze Intervalle leeren die Batterie!
+  keep_connected:
+    name: Verbindung halten
+    description: Dauerhaft verbunden bleiben (schneller, aber höherer Batterieverbrauch am Antrieb)
+  devices:
+    name: Geräte
+    description: Liste der WINTECTO-One-Antriebe mit MAC-Adresse und Protokoll-Parametern

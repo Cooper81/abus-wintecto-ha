@@ -1,0 +1,44 @@
+name: ABUS WINTECTO One Bridge
+version: "0.1.0"
+slug: abus_wintecto_bridge
+description: Bluetooth-Bridge für ABUS WINTECTO One Fensterantriebe (via MQTT)
+url: https://github.com/DEIN-USER/abus-wintecto-ha
+arch:
+  - aarch64
+  - amd64
+  - armv7
+init: false
+startup: application
+boot: auto
+# Bleak spricht über D-Bus mit BlueZ des Host-Systems
+host_dbus: true
+map:
+  - share:rw
+services:
+  - mqtt:need
+options:
+  mode: explore
+  log_level: info
+  scan_seconds: 20
+  name_filter: "ABUS"
+  poll_interval: 60
+  keep_connected: false
+  devices: []
+schema:
+  mode: list(explore|bridge)
+  log_level: list(debug|info|warning|error)
+  scan_seconds: int(5,120)
+  name_filter: str
+  poll_interval: int(0,3600)
+  keep_connected: bool
+  devices:
+    - name: str
+      mac: match(^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$)
+      write_char: str?
+      notify_char: str?
+      cmd_open: str?
+      cmd_close: str?
+      cmd_tilt: str?
+      cmd_status: str?
+      cmd_battery: str?
+      status_map: str?
