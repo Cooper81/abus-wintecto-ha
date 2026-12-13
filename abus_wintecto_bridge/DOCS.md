@@ -94,7 +94,7 @@ devices:
 
 ## Installation
 
-1. Repository auf GitHub hochladen und in `repository.yaml` und `config.yaml` die URL eintragen.
+1. Repository-URL: `https://github.com/Cooper81/abus-wintecto-ha`
 2. In Home Assistant **Einstellungen → Apps → App-Store → ⋮ → Repositories** die URL hinzufügen.
    Alternativ den Ordner `abus_wintecto_bridge` per Samba/SSH nach `/addons/` kopieren;
    dann erscheint er unter „Lokale Apps".
